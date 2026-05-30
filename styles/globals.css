@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: #080808;
+    color: #E8E3D5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #B5FF2D;
+    color: #080808;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #B5FF2D;
+    outline-offset: 3px;
+  }
+
+  /* Custom scrollbar — dark track, acid-green thumb */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0B0B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B5FF2D;
+    transition: background 0.2s ease;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E8E3D5;
+  }
+
+  html {
+    scrollbar-color: #B5FF2D #0B0B0B;
+    scrollbar-width: thin;
+  }
+}
+
+@layer components {
+  .editorial-body {
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 640px;
+    color: rgba(232, 227, 213, 0.72);
+  }
+  @media (min-width: 768px) {
+    .editorial-body {
+      font-size: 20px;
+    }
+  }
+
+  .mono-label {
+    font-family: var(--font-space-mono), monospace;
+    font-size: 10px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: #555555;
+  }
+  @media (min-width: 768px) {
+    .mono-label {
+      font-size: 12px;
+    }
+  }
+
+  .mono-label-bright {
+    font-family: var(--font-space-mono), monospace;
+    font-size: 10px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: #B5FF2D;
+  }
+  @media (min-width: 768px) {
+    .mono-label-bright {
+      font-size: 12px;
+    }
+  }
+
+  .display-mega {
+    font-family: var(--font-barlow-condensed), sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.85;
+    letter-spacing: -0.025em;
+  }
+
+  .display-section {
+    font-family: var(--font-barlow-condensed), sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  /* Industrial flood-fill button */
+  .industrial-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .industrial-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--btn-hover, #B5FF2D);
+    transform: translateY(101%);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
+  }
+  .industrial-btn:hover::before {
+    transform: translateY(0);
+  }
+}
